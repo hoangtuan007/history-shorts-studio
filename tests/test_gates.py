@@ -164,5 +164,5 @@ def test_render_basic(episode):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "1", "-i", str(episode / "06_render" / "final.mp4"),
                     "-frames:v", "1", str(still)], check=True)
     from PIL import Image
-    px = Image.open(still).convert("L").crop((0, 1350, 1080, 1700)).getdata()
+    px = Image.open(still).convert("L").crop((0, 1350, 1080, 1700)).tobytes()
     assert sum(1 for p in px if p > 230) > 500, "no caption pixels in the caption band"
