@@ -1,0 +1,9 @@
+.env
+.secrets/
+__pycache__/
+*.pyc
+.venv/
+# generated media stays out of git (keep briefs, research, scripts, metadata)
+episodes/*/05_audio/
+episodes/*/06_render/
+episodes/*/07_package/thumbnail.png
